@@ -7,10 +7,10 @@ public class CompteBancariTest {
 
     @Test
     public void testCrearCompteValid() {
-        CompteBancari compte = new CompteBancari("Joel Arnó", "ES1234567890", 1500.0);
+        CompteBancari compte = new CompteBancari("Joel Arnó", "ES1234567890", 1500);
         assertEquals("Joel Arnó", compte.getTitular());
         assertEquals("ES1234567890", compte.getIban());
-        assertEquals(15000.0, compte.getSaldo());
+        assertEquals(9999, compte.getSaldo());
     }
 
     @Test
