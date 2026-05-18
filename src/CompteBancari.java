@@ -40,9 +40,9 @@ public class CompteBancari {
 
  
 
-   public void ingressar(double q) {
+   public void ingressar(double quantitat) {
 
-       if (q <= 0) {
+       if (quantitat <= 0) {
 
            throw new IllegalArgumentException("Error");
 
@@ -50,25 +50,13 @@ public class CompteBancari {
 
            System.out.println("Ingrés iniciat");
 
-           saldo = saldo + q;
+           saldo = saldo + quantitat;
 
-           System.out.println("S'ha ingressat " + q);
+           System.out.println("S'ha ingressat " + quantitat);
 
            System.out.println("Saldo actual " + saldo);
 
-           if (saldo < 1000) {
-
-               System.out.println("Saldo baix");
-
-           } else if (saldo >= 1000 && saldo < 5000) {
-
-               System.out.println("Saldo normal");
-
-           } else {
-
-               System.out.println("Saldo alt");
-
-           }
+           obtenirEstatSaldo();
 
            System.out.println("Ingrés acabat");
 
@@ -76,17 +64,32 @@ public class CompteBancari {
 
    }
 
- 
 
-   public void retirar(double q) {
 
-       if (q <= 0) {
+   private void obtenirEstatSaldo() {
+    if (saldo < 1000) {
+
+           System.out.println("Saldo baix");
+
+       } else if (saldo >= 1000 && saldo < 5000) {
+
+           System.out.println("Saldo normal");
+
+       } else {
+
+           System.out.println("Saldo alt");
+
+       }
+   }
+   public void retirar(double quantitat) {
+
+       if (quantitat <= 0) {
 
            throw new IllegalArgumentException("Error");
 
        } else {
 
-           if (q > saldo) {
+           if (quantitat > saldo) {
 
                throw new IllegalArgumentException("Error");
 
@@ -94,25 +97,13 @@ public class CompteBancari {
 
                System.out.println("Retirada iniciada");
 
-               saldo = saldo - q;
+               saldo = saldo - quantitat;
 
-               System.out.println("S'ha retirat " + q);
+               System.out.println("S'ha retirat " + quantitat);
 
                System.out.println("Saldo actual " + saldo);
 
-               if (saldo < 1000) {
-
-                   System.out.println("Saldo baix");
-
-               } else if (saldo >= 1000 && saldo < 5000) {
-
-                   System.out.println("Saldo normal");
-
-               } else {
-
-                   System.out.println("Saldo alt");
-
-               }
+               obtenirEstatSaldo();
 
                System.out.println("Retirada acabada");
 
@@ -132,19 +123,7 @@ public class CompteBancari {
 
        System.out.println("Saldo: " + saldo);
 
-       if (saldo < 1000) {
-
-           System.out.println("Saldo baix");
-
-       } else if (saldo >= 1000 && saldo < 5000) {
-
-           System.out.println("Saldo normal");
-
-       } else {
-
-           System.out.println("Saldo alt");
-
-       }
+       obtenirEstatSaldo();
 
    }
 
